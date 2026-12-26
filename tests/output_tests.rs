@@ -51,6 +51,27 @@ fn sprint_tm_zero() {
 }
 
 #[test]
+fn sprint_tm_exact_format() {
+  let cases: [(u64, &str); 12] = [
+    (0, "0.000"),
+    (230_900, "0.231"),
+    (999_499, "0.999"),
+    (999_500, "1.00"),
+    (1_000_000, "1.00"),
+    (2_309_000, "2.31"),
+    (23_090_000, "23.09"),
+    (230_900_000, "230.90"),
+    (2_309_000_000, "2309.00"),
+    (999_999_994_999, "999999.99"),
+    (999_999_995_000, "1.000e6"),
+    (1_000_000_000_000, "1.000e6"),
+  ];
+  for (ns, expected) in cases {
+    assert_eq!(sprint_tm(Duration::from_nanos(ns)), expected, "ns = {}", ns);
+  }
+}
+
+#[test]
 fn max_host_len_empty_slice() {
   assert_eq!(max_host_len(&[]), 0);
 }
