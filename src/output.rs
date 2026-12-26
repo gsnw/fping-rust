@@ -4,15 +4,12 @@ use std::net::IpAddr;
 use crate::types::HostEntry;
 
 pub fn sprint_tm(d: Duration) -> String {
-  let ms = d.as_secs_f64() * 1000.0;
-  if ms < 1.0 {
+  let ns = d.as_nanos();
+  let ms = ns as f64 / 1e6;
+  if ns < 999_500 {
     format!("{:.3}", ms)
-  } else if ms < 10.0 {
+  } else if ns < 999_999_995_000 {
     format!("{:.2}", ms)
-  } else if ms < 100.0 {
-    format!("{:.1}", ms)
-  } else if ms < 1_000_000.0 {
-    format!("{:.0}", ms)
   } else {
     format!("{:.3e}", ms)
   }

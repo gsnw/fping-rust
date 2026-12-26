@@ -1,3 +1,7 @@
+fping-rust next (new)
+======================
+- Output format RTTs >= 1 ms with two decimal places in sprint_tm (#32, @gsnw-sebast)
+
 fping-rust 0.3.0 (2026-10-01)
 ======================
 - fix: Correct the formatting and filtering of the output for active and unreachable hosts (#31, @gsnw-sebast)
